@@ -1,0 +1,7 @@
+app.py
+requirements.txt
+templates/
+    index.html
+    edit.html
+static/
+    style.css

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical Records</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Medical Records Dashboard</h1>
+
+    <button onclick="toggleForm()">+ New Record</button>
+
+    <div id="recordForm" class="form-box hidden">
+
+        <h2>Add New Record</h2>
+
+        <form action="/add" method="POST">
+
+            <input type="date" name="date" required>
+
+            <input type="text" name="name"
+            placeholder="Name" required>
+
+            <input type="text" name="number"
+            placeholder="Number" required>
+
+            <input type="text" name="diagnosis"
+            placeholder="Diagnosis" required>
+
+            <textarea name="medications"
+            placeholder="Medications"></textarea>
+
+            <textarea name="interventions"
+            placeholder="Interventions"></textarea>
+
+            <button type="submit">Save Record</button>
+
+        </form>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Name</th>
+                    <th>Number</th>
+                    <th>Diagnosis</th>
+                    <th>Medications</th>
+                    <th>Interventions</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <td>{{ record.date }}</td>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.number }}</td>
+                    <td>{{ record.diagnosis }}</td>
+                    <td>{{ record.medications }}</td>
+                    <td>{{ record.interventions }}</td>
+
+                    <td>
+
+                        <a class="edit"
+                        href="/edit/{{ record.id }}">Edit</a>
+
+                        <form action="/delete/{{ record.id }}"
+                        method="POST"
+                        style="display:inline">
+
+                            <button class="delete"
+                            type="submit"
+                            onclick="return confirm('Delete this record?')">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7">No records available.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleForm() {
+
+    document.getElementById("recordForm")
+    .classList.toggle("hidden");
+
+}
+</script>
+<hr>
+<p style=" text-align: center;">Made by Zain Foula</p>
+<hr>
+
+</body>
+</html>

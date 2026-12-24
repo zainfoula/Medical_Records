@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Edit Record</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Medical Record</h1>
+
+    <div class="form-box">
+
+        <form method="POST">
+
+            <input type="date" name="date"
+            value="{{ record.date }}" required>
+
+            <input type="text" name="name"
+            value="{{ record.name }}" required>
+
+            <input type="text" name="number"
+            value="{{ record.number }}" required>
+
+            <input type="text" name="diagnosis"
+            value="{{ record.diagnosis }}" required>
+
+            <textarea name="medications">{{ record.medications }}</textarea>
+
+            <textarea name="interventions">{{ record.interventions }}</textarea>
+
+            <button type="submit">Save Changes</button>
+
+            <a href="/" class="back">Cancel</a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
